@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
+
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -162,7 +164,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <style>{`.en-reveal{opacity:1 !important;transform:none !important}`}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>{children}<Analytics /></body>
     </html>
   );
 }
